@@ -757,7 +757,7 @@
           </div>
         </div>
 
-        <form id="registrationForm" onsubmit="event.preventDefault(); submitAttendance('attendanceForm');">
+        <form id="attendanceForm" onsubmit="event.preventDefault(); submitAttendance('attendanceForm');">
           {% csrf_token %}
 
           <div class="form-row">
@@ -773,11 +773,11 @@
 
 
             <div class="button-group">
-              <button type="button" class="btn btn-neon" onclick="startAttCamera('attVideo')" <i
-                class="fas fa-video"></i> Start Camera
+              <button type="button" class="btn btn-neon" onclick="startAttCamera('attVideo')"><i
+                  class="fas fa-video"></i> Start Camera
               </button>
-              <button type="button" class="btn btn-primary" onclick="captureAttFrame('attVideo','attCanvas')" <i
-                class="fas fa-camera"></i> Capture Face
+              <button type="button" class="btn btn-primary" onclick="captureAttFrame('attVideo','attCanvas')"> <i
+                  class="fas fa-camera"></i> Capture Face
               </button>
               <button type="submit" class="btn btn-primary floating">
                 <i class="fas fa-paper-plane"></i> Submit Attendance

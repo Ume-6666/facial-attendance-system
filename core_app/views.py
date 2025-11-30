@@ -50,9 +50,7 @@ def register_submit(request):
 @csrf_exempt
 @require_http_methods(["POST"])
 def attendance_submit(request):
-    print("POST DATA:", request.POST)
-    print("FILES:", request.FILES)
-
+    
     userid = request.POST.get('userid')
     if not userid:
         return JsonResponse({'status': 'error', 'message': 'userid is required'}, status=400)

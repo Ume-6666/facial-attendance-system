@@ -10,5 +10,5 @@ class UserAdmin(admin.ModelAdmin):
 @admin.register(Attendance)
 class AttendanceAdmin(admin.ModelAdmin):
     list_display = ('user', 'date', 'time', 'status')
-    list_filter = ('date', 'status')
+    list_filter = ('status','date','time','user')
     search_fields = ('user__userid', 'user__name')

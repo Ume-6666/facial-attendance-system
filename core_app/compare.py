@@ -26,7 +26,7 @@ def extract_face(image_bytes):
     except:
         return None
 
-def compare_faces(registered_bytes, captured_bytes, threshold=12):
+def compare_faces(registered_bytes, captured_bytes, threshold=25):
     face1 = extract_face(registered_bytes)
     face2 = extract_face(captured_bytes)
 
