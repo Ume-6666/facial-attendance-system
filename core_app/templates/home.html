@@ -58,7 +58,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: url("{% static 'images/hero_background.jpg' %}") no-repeat center center / cover;
+      background: url("{% static 'images/hero_background.jpg' %}") no-repeat center center/cover;
       z-index: -1;
       opacity: 1;
     }
@@ -346,7 +346,7 @@
 
     .feature-card:hover {
       transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
     }
 
     .feature-icon {
@@ -408,7 +408,7 @@
 
     .service-card:hover {
       transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
     }
 
     .service-icon {
@@ -459,7 +459,7 @@
 
     .application-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
     }
 
     .application-icon {
@@ -478,7 +478,7 @@
     .team-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
+      gap: 40px;
     }
 
     .team-card {
@@ -488,33 +488,125 @@
       box-shadow: var(--shadow);
       transition: var(--transition);
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
 
+    .team-card:hover::before {
+      transform: scaleX(1);
+    }
 
     .team-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(86, 85, 85, 0.8);
+      border: var(--accent);
+      /* background: var(--medium-gray); */
     }
 
-    .team-image {
-      height: 250px;
+    .wave-avatar1 {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--dark);
+      position: relative;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
     }
 
-    .team-image img {
+    .wave-avatar2 {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #1e40af;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .wave-avatar3 {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #bd3545;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .wave-container {
+      position: absolute;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: var(--transition);
+      border-radius: 50%;
     }
 
-    .team-card:hover .team-image img {
-      transform: scale(1.1);
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 40%;
+      animation: wave-animation 4s infinite linear;
     }
+
+    .wave:nth-child(2) {
+      animation-delay: 0.5s;
+      opacity: 0.5;
+    }
+
+    .wave:nth-child(3) {
+      animation-delay: 1s;
+      opacity: 0.3;
+    }
+
+    .wave-text {
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      z-index: 1;
+      position: relative;
+    }
+
+    @keyframes wave-animation {
+      0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+
+      100% {
+        transform: translateX(-50%) translateY(-20%) rotate(360deg);
+      }
+    }
+
+
 
     .team-info {
       padding: 20px;
+      width: 100%;
     }
 
     .team-info h3 {
@@ -621,6 +713,14 @@
       margin-bottom: 40px;
     }
 
+    .footer-column {
+      border-right: 4px solid var(--light);
+    }
+
+    .footer-column:hover {
+      border-right: 4px solid var(--primary);
+    }
+
     .footer-column h3 {
       color: var(--light);
       margin-bottom: 20px;
@@ -636,7 +736,7 @@
     }
 
     .footer-links a {
-      color: #aaa;
+      color: var(--light);
       text-decoration: none;
       transition: var(--transition);
     }
@@ -846,14 +946,21 @@
       <h2>About This System</h2>
       <div class="about-content">
         <div class="about-text">
-          <p>Our Facial Recognition Attendance System leverages cutting-edge technology to revolutionize how
-            organizations track attendance. By combining Django's robust backend with OpenCV's powerful LBPH algorithm,
-            we've created a solution that is both accurate and efficient.</p>
-          <p>The system captures facial images through the browser, processes them securely, and stores the data as BLOB
-            in MySQL databases. This approach ensures data integrity while maintaining high performance for attendance
-            matching.</p>
-          <p>With a focus on user experience and security, our system provides a seamless way to manage attendance
-            without the need for physical cards, fingerprints, or manual sign-in sheets.</p>
+          <p>The Facial Recognition Attendance System is an automated solution designed to record attendance using
+            facial recognition
+            technology. Instead of relying on traditional methods such as manual registers, ID cards, or biometric
+            fingerprints, the
+            system identifies individuals based on their facial features.<br>
+            The system captures a person’s face through a camera and verifies it against previously registered facial
+            data. Once a
+            match is found, attendance is marked automatically. This process reduces human effort, prevents proxy
+            attendance, and
+            ensures accurate record-keeping.<br><br>
+            By providing a fast, contactless, and user-friendly experience, the system makes attendance management more
+            efficient
+            and reliable. It is suitable for use in schools, colleges, offices, and other organizations where secure and
+            hassle-free
+            attendance tracking is required.</p>
         </div>
         <div class="about-image">
           <img src="{% static 'images/about.jpg' %}">
@@ -1035,71 +1142,65 @@
       <h2>Our Amazing Team</h2>
       <div class="team-grid">
         <div class="team-card">
-          <div class="team-image">
-            <img src="" alt="Team Member">
+          <div class="wave-avatar1">
+            <div class="wave-container">
+              <div class="wave"></div>
+              <div class="wave"></div>
+              <div class="wave"></div>
+            </div>
+            <span class="wave-text">SS</span>
           </div>
           <div class="team-info">
             <h3>Sahil Singh</h3>
-            <div class="team-role">Lead Developer</div>
-            <p>Full-stack developer with 1 years of experience in Python, Java and computer vision technologies.</p>
+            <div class="team-role">Backend Developer</div>
+            <p>Backend developer with experience in Python, Java SQL and computer vision technologies.</p>
             <div class="social-links">
-              <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
               <a href="https://www.linkedin.com/in/sahil1506" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
-              <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
-              <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
-
+              <a href="https://github.com/Sahil-113" class="github"><i class="fab fa-github"></i></a>
             </div>
           </div>
         </div>
 
         <div class="team-card">
-          <div class="team-image">
-            <img src="" alt="Team Member">
+          <div class="wave-avatar2">
+            <div class="wave-container">
+              <div class="wave"></div>
+              <div class="wave"></div>
+              <div class="wave"></div>
+            </div>
+            <span class="wave-text">RL</span>
           </div>
           <div class="team-info">
             <h3>Rampal Lodhi</h3>
-            <div class="team-role">Frontend Developer</div>
-            <p>UI/UX specialist with expertise in creating intuitive and responsive web interfaces.</p>
-            <div class="social-links">
-              <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
-              <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
-              <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
-              <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
-
-            </div>
-          </div>
-        </div>
-        <div class="team-card">
-          <div class="team-image">
-            <img src="" alt="Team Member">
-          </div>
-          <div class="team-info">
-            <h3>Umesh Yadav</h3>
             <div class="team-role">Database Architect</div>
             <p>Database expert specializing in secure data storage solutions and optimization.</p>
             <div class="social-links">
-              <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
-              <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
-              <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
-              <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.linkedin.com/in/rampal-lodhi-83775130a" class="linkedin"><i
+                  class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/Ramrampal" class="github"><i class="fab fa-github"></i></a>
 
             </div>
           </div>
         </div>
+
         <div class="team-card">
-          <div class="team-image">
-            <img src="" alt="Team Member">
+          <div class="wave-avatar3">
+            <div class="wave-container">
+              <div class="wave"></div>
+              <div class="wave"></div>
+              <div class="wave"></div>
+            </div>
+            <span class="wave-text">SY</span>
           </div>
           <div class="team-info">
             <h3>Sohit Yadav</h3>
-            <div class="team-role">Security Specialist</div>
-            <p>Cybersecurity expert focused on protecting sensitive biometric data and system integrity.</p>
-            <div class="social-links">
-              <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
-              <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
-              <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
-              <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+            <div class="team-role">Frontend Developer</div>
+            <p>UI/UX specialist with expertise in creating intuitive and responsive web interfaces.</p>
 
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/sohit-yadav-08981428b" class="linkedin"><i
+                  class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/sohitydv" class="github"><i class="fab fa-github"></i></a>
             </div>
           </div>
         </div>
@@ -1119,7 +1220,7 @@
             </div>
             <div>
               <h3>Our Location</h3>
-              <p>Shyamla Hills Bhopal Madhya Pradesh India</p>
+              <p> 123 Shyamla Hills Bhopal Madhya Pradesh India</p>
             </div>
           </div>
           <div class="contact-item">
@@ -1183,10 +1284,8 @@
           <h3>FaceAttend</h3>
           <p>Revolutionizing attendance management with cutting-edge facial recognition technology.</p>
           <div class="social-links1">
-            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
             <a href="https://www.linkedin.com/in/sahil1506" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://github.com/Sahil-113" class="github"><i class="fab fa-github"></i></a>
           </div>
         </div>
         <div class="footer-column">
@@ -1204,14 +1303,13 @@
           <ul class="footer-links">
             <li><a href="{% url 'registration' %}">Registration</a></li>
             <li><a href="{% url 'attendance' %}">Attendance</a></li>
-            <li><a href="{% url 'download_attendance' %}">Download attendance</a></li>
             <li><a href="/admin/">Admin Login</a></li>
           </ul>
         </div>
         <div class="footer-column">
           <h3>Contact Info</h3>
           <ul class="footer-links">
-            <li><i class="fas fa-map-marker-alt"></i>Shyamla Hills Bhopal Madhya Pradesh</li>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Shyamla Hills Bhopal Madhya Pradesh</li>
             <li><i class="fas fa-phone-alt"></i> +91 9301922675</li>
             <li><i class="fas fa-envelope"></i> 0173cs221113@gmail.com</li>
           </ul>

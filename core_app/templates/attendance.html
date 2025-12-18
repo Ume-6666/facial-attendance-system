@@ -198,7 +198,7 @@
       cursor: pointer;
     }
 
-    /* Hero Section (Registration specific) */
+    /* Hero Section (Attendance specific) */
     .hero {
       min-height: 80vh;
       display: flex;
@@ -486,6 +486,12 @@
       gap: 40px;
       margin-bottom: 40px;
     }
+    .footer-column {
+      border-right: 4px solid var(--light);
+    }
+    .footer-column:hover{
+      border-right: 4px solid var(--primary);  
+    }
 
     .footer-column h3 {
       color: var(--light);
@@ -686,60 +692,13 @@
           Simply look at the camera, capture your face, and your attendance will be recorded instantly.
         </p>
         <div class="hero-buttons">
-          <a href="{% url 'registration' %}" class="btn btn-primary floating">Start Registration</a>
-          <a href="#attendance" class="btn btn-outline floating">Go to Attendance</a>
+          <a href="#attendance" class="btn btn-primary floating">Go to Attendance</a>
+          <a href="{% url 'registration' %}" class="btn btn-outline floating">Start Registration</a>
+          
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Attendance Form-->
-  <!--<section class="form-section">
-    <div class="container">
-      <div class="form-container">
-        <div class="form-header">
-          <h2>Attendance Form</h2>
-          <p>Enter your User ID, capture your face, and submit to mark your attendance</p>
-        </div>
-
-         Profile Graphic -->
-  <!--<div class="profile-container">
-          <div class="profile-graphic">
-            <i class="fas fa-user-clock profile-icon"></i>
-          </div>
-        </div>
-
-        <form id="attendanceForm" onsubmit="event.preventDefault(); submitAttendance('attendanceForm');">
-          {% csrf_token %}
-
-          <label>User ID</label>
-          <input type="text" name="userid" required>
-
-          <div class="preview">
-            <div class="video-container">
-              <video id="attVideo" autoplay muted playsinline></video>
-              <canvas id="attCanvas" style="display:none;"></canvas>
-            </div>
-
-            <div class="button-group">
-              <button type="button" class="btn btn-neon" onclick="startAttCamera('attVideo')">
-                <i class="fas fa-video"></i> Start Camera
-              </button>
-              <button type="button" class="btn btn-primary" onclick="captureAttFrame('attVideo','attCanvas')">
-                <i class="fas fa-camera"></i> Capture Face
-              </button>
-              <button type="submit" class="btn btn-primary floating">
-                <i class="fas fa-paper-plane"></i> Submit Attendance
-              </button>
-            </div>
-          </div>
-
-          <p style="margin-top:15px;text-align:center;">
-            <small>Date & Time will be recorded by server on submission.</small>
-          </p>
-
-        </form>
-      </div> -->
 
   <!-- Attendance Form Section -->
   <section id="attendance" class="attendance-section">
@@ -794,32 +753,7 @@
   </section>
 
 
-  <!-- Info Cards Section (Form functionality explanation) -->
-  <!-- <section class="info-section">
-    <div class="container">
-      <h2>How Registration Works</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-video"></i></div>
-          <h3>Live Camera</h3>
-          <p>Capture real-time video frames directly from browser for marking attendance.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-user-check"></i></div>
-          <h3>Face Matching</h3>
-          <p>Advanced recognition ensures every attendance is validated securely.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-database"></i></div>
-          <h3>Instant Record</h3>
-          <p>Your attendance gets stored instantly in the database with accuracy.</p>
-        </div>
-      </div>
-
-    </div>
-  </section> -->
+ 
 
   <!-- Info Cards Section (Form functionality explanation) -->
   <section class="info-section">
@@ -870,10 +804,8 @@
           <h3>FaceAttend</h3>
           <p>Revolutionizing attendance management with cutting-edge facial recognition technology.</p>
           <div class="social-links1">
-            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://www.linkedin.com/in/sahil1506" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/sahil1506" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/Sahil-113" class="github"><i class="fab fa-github"></i></a>
           </div>
         </div>
 
@@ -891,7 +823,6 @@
           <ul class="footer-links">
             <li><a href="{% url 'registration' %}">Registration</a></li>
             <li><a href="{% url 'attendance' %}">Attendance</a></li>
-            <li><a href="{% url 'download_attendance' %}">Download attendance</a></li>
             <li><a href="/admin/">Admin Login</a></li>
           </ul>
         </div>

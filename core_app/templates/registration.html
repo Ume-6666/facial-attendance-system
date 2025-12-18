@@ -496,6 +496,14 @@
       margin-bottom: 40px;
     }
 
+    .footer-column {
+      border-right: 4px solid var(--light);
+    }
+
+    .footer-column:hover {
+      border-right: 4px solid var(--primary);
+    }
+
     .footer-column h3 {
       color: var(--light);
       margin-bottom: 20px;
@@ -813,10 +821,8 @@
           <h3>FaceAttend</h3>
           <p>Revolutionizing attendance management with cutting-edge facial recognition technology.</p>
           <div class="social-links1">
-            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://www.linkedin.com/in/sahil1506" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/sahil1506" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/Sahil-113" class="github"><i class="fab fa-github"></i></a>
           </div>
         </div>
 
@@ -834,7 +840,6 @@
           <ul class="footer-links">
             <li><a href="{% url 'registration' %}">Registration</a></li>
             <li><a href="{% url 'attendance' %}">Attendance</a></li>
-            <li><a href="{% url 'download_attendance' %}">Download attendance</a></li>
             <li><a href="/admin/">Admin Login</a></li>
           </ul>
         </div>
