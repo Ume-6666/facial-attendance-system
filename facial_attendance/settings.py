@@ -76,12 +76,8 @@ WSGI_APPLICATION = 'facial_attendance.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',    # or 'django.db.backends.sqlite3' for testing
-        'NAME': 'facial_attendance_db',
-        'USER': 'root',
-        'PASSWORD': '12345678',
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
